@@ -23,7 +23,7 @@ export default function Index() {
         </Button>
 
         <Button onPressIn={() => router.replace("/home")}>
-          Home
+          Home 
         </Button>
 
       </View>
