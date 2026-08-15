@@ -6,6 +6,7 @@ export default function RootLayout() {
       <Stack.Screen name="index" options={{title: "Login"}} />
       <Stack.Screen name="register" options={{title: "Cadastro"}} />
       <Stack.Screen name="home" options={{title: "Tela inicial"}} />
+      <Stack.Screen name="anos" options={{title: "Anos"}} />
     </Stack>
   )
 }

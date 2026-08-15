@@ -1,33 +1,32 @@
-import { Button } from "@react-navigation/elements";
+import FipeScreen from "@/components/FipeScreen";
+import { Marca } from "@/modelos";
+import { fetcher } from "@/services/fetcher";
 import { useRouter } from "expo-router";
-import { Text, View } from "react-native";
+import useSWR from "swr";
 
 export default function Index() {
-
   const router = useRouter();
 
+  const { data, error, isLoading, mutate } = useSWR<Marca[]>(
+    "/carros/marcas",
+    fetcher,
+    {
+      dedupingInterval: 60_000, //60 segundo
+    },
+  );
+
+  const goNext = (codigo: string) => {
+    console.log("Codigo: ", codigo);
+    router.navigate({ pathname: "/modelos", params: { codigoMarca: codigo } });
+  };
+
   return (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-        backgroundColor: "brown"
-      }}
-    >
-      <Text>Login</Text>
-
-      <View style={{ flexDirection: "row", gap: 16 }}>
-        <Button onPressIn={() => router.navigate("/register")}>
-          Cadastre-se
-        </Button>
-
-        <Button onPressIn={() => router.replace("/home")}>
-          Home 
-        </Button>
-
-      </View>
-
-    </View>
+    <FipeScreen
+      data={data}
+      goNext={goNext}
+      error={error}
+      isLoading={isLoading}
+      update={mutate}
+    />
   );
 }
